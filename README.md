@@ -10,6 +10,19 @@ Zig hot path (pricing, quoters, risk, fills, surface, hedge, event log) plus a P
 
 **Simulation / paper only.** No live brokers, exchange SDKs, or venue API keys. No licensed OPRA history is bundled. A no-account Databento preview can be downloaded into gitignored `data/local/` (see [`docs/DATA.md`](docs/DATA.md)); the checked-in option file is a synthetic fixture, not a print. Empirical limits (20-row vendor preview, no live Jev key, microbenchmarks are not system latency) are in [`docs/ablation_real_or_fixture.md`](docs/ablation_real_or_fixture.md), [`docs/ablation_adversarial.md`](docs/ablation_adversarial.md), [`docs/ablation_synthetic.md`](docs/ablation_synthetic.md), [`docs/NUMERICAL.md`](docs/NUMERICAL.md), [`docs/JEV_SCORE.md`](docs/JEV_SCORE.md), and [`docs/PERF.md`](docs/PERF.md).
 
+## Results (synthetic data, simulation only)
+
+These come from the repo's own ablation docs, which give the seeds and settings. None is a live or licensed-data result, and none is annualized.
+
+| Check | Result | Source |
+| --- | --- | --- |
+| Queue edge, toxic flow (8 seeds, one resting bid) | fills 1.000 to 0.625, markout -0.0300 to -0.0188 with the edge on | [`docs/EXECUTABLE_FILLS.md`](docs/EXECUTABLE_FILLS.md) |
+| Queue edge, deep queue (8 seeds) | fills 0 to 1.000, markout 0 to +0.0500 with the edge on | [`docs/EXECUTABLE_FILLS.md`](docs/EXECUTABLE_FILLS.md) |
+| Desk residual Sharpe, seed 11 (per step) | 6.57 in v1.1, 0.42 after the smoothness penalty | [`docs/DESK_HONESTY.md`](docs/DESK_HONESTY.md) |
+| Tests | Zig 153/153; Python 194 passed, 12 skipped (golden Zig tests skip without the built library) | [`STATUS.md`](STATUS.md) |
+
+The desk row is a correction: the penalty removed a Sharpe that came from a constant leftover, not from a capacity.
+
 ## Architecture (Zig-first hot path)
 
 | Layer | Language | Role |
@@ -35,7 +48,7 @@ zig build demo                      # pure-Zig paper sim (+ JSONL event log)
 zig build demo -- --multi-strike --gueant   # 5-strike strip + Guéant asymptotics
 zig build demo -- --hedge-scenario          # parity/box + banded hedge + greek PnL + scenarios
 zig build frontiers                         # SVI, multi-expiry term risk, LOB, Guéant ODE
-zig build training                          # Citadel-style paper cases
+zig build training                          # paper training cases
 zig build replay -- jev_omm_events.jsonl   # recompute markout/PnL from log
 zig build -Doptimize=ReleaseFast    # libjev_omm.so + demo + bench bins
 zig build bench -Doptimize=ReleaseFast
@@ -66,7 +79,7 @@ python -c "from jev_omm.pricing import ZIG_AVAILABLE, native_version; print(ZIG_
 
 python -m jev_omm.demo                 # primary fill backend is LOB; intensity is events/second
 python -m jev_omm.demo_multistrike --gueant
-python -m jev_omm.demo_desk          # Akuna curriculum desk demo
+python -m jev_omm.demo_desk          # options-curriculum desk demo
 python -m jev_omm.demo_surface_desk  # 3 synthetic names × 8 sleeves, residual scoreboard
 python -m jev_omm.demo_frontiers     # SVI + term book + LOB + Guéant ODE
 python -m jev_omm.demo_training      # training cases + option-vega toy
@@ -158,7 +171,7 @@ zig build replay -- jev_omm_events.jsonl # deterministic markout/PnL recompute
 | `state_os/` | S_t, instability gate, forced-flow engines, research cores, warehouse terms |
 | `data/fixtures/` | Synthetic CFTC-shaped CSV and `surfaces_synthetic.csv` (`synthetic_fixture=1`). Live Socrata fetch is gated |
 | `quoter/` | A–S / Guéant asymptotic / **Guéant ODE** / **option-vega** / multi-strike |
-| `training/` | Citadel-style case engine, scores, JSONL replay, including `toxic_sleeve` |
+| `training/` | training case engine, scores, JSONL replay, including `toxic_sleeve` |
 | `decisions/` | TypeSafe System One schemas, client (SDK→HTTP→fallback), policy. No live key required |
 | `obs/event_log.py` | JSONL reader/replay for notebooks |
 | `risk/` | Hard limits, scenario matrix, **multi-expiry term risk** |
