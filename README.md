@@ -177,4 +177,4 @@ python -m jev_omm.research.real_report
 
 ## License
 
-Proprietary — Sean Collins. See [`LICENSE`](LICENSE). There is no open-source grant.
+Licensed under the Apache License 2.0. See [`LICENSE`](LICENSE).
