@@ -1,6 +1,6 @@
 # System One / Jev Decision Layer
 
-**Audience:** Sean Collins — options MM research system (`jev-omm`)  
+**Audience:** SMC17 — options MM research system (`jev-omm`)  
 **Status:** Design foundation (sim / paper only)  
 **Primary citations:**
 - Product announcement: https://typesafe.ai/blog/introducing-system-one-models-and-jev

@@ -1,6 +1,6 @@
 # Architecture — Jev Options Market-Making Research System
 
-**Owner:** Sean Collins  
+**Owner:** SMC17  
 **Code package:** Zig hot path `zig/` + Python glue `jev_omm/` at the **jevy** repo root ([SMC17/jevy](https://github.com/SMC17/jevy)).  
 **Mode:** simulation / paper replay only (no live exchange credentials)  
 **Companions:** [LITERATURE_AND_DESIGN_BRIEF.md](./LITERATURE_AND_DESIGN_BRIEF.md) · [SYSTEM_ONE_JEV.md](./SYSTEM_ONE_JEV.md) · [PERF.md](./PERF.md)

@@ -1,6 +1,6 @@
 # Literature and Design Brief — Equity Options Market-Making Research System
 
-**Owner:** Sean Collins  
+**Owner:** SMC17  
 **Repo root:** jevy ([SMC17/jevy](https://github.com/SMC17/jevy))  
 **Scope:** Simulation / paper research only — no live exchange keys, no production routing  
 **Companion docs:** [ARCHITECTURE.md](./ARCHITECTURE.md), [SYSTEM_ONE_JEV.md](./SYSTEM_ONE_JEV.md), [LITERATURE_CANON.md](./LITERATURE_CANON.md) (citations mapped to modules), [TRAINING_CASES.md](./TRAINING_CASES.md), [FRONTIERS.md](./FRONTIERS.md)

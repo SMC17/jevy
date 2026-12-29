@@ -9,7 +9,7 @@ description = "Jev Options MM — research laboratory for options market making 
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "Proprietary" }
-authors = [{ name = "Sean Collins" }]
+authors = [{ name = "SMC17" }]
 dependencies = [
     "numpy>=1.26",
     "scipy>=1.11",

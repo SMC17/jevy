@@ -4,7 +4,7 @@
 
 [![ci](https://github.com/SMC17/jevy/actions/workflows/ci.yml/badge.svg)](https://github.com/SMC17/jevy/actions/workflows/ci.yml)
 
-Research-oriented **options market-making laboratory** for Sean Collins ([SMC17/jevy](https://github.com/SMC17/jevy)).
+Research-oriented **options market-making laboratory** for SMC17 ([SMC17/jevy](https://github.com/SMC17/jevy)).
 
 Zig hot path (pricing, quoters, risk, fills, surface, hedge, event log) plus a Python research layer. **TypeSafe System One / Jev** is the decision layer only (Choice / Score / Noul) — it never emits orders. Live `TYPESAFE_API_KEY` wiring is optional and not required. This tree does not claim production market-making readiness.
 
@@ -177,4 +177,4 @@ python -m jev_omm.research.real_report
 
 ## License
 
-Proprietary — Sean Collins. See [`LICENSE`](LICENSE). There is no open-source grant.
+Proprietary — SMC17. See [`LICENSE`](LICENSE). There is no open-source grant.
